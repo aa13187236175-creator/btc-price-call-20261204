@@ -8,12 +8,16 @@ Writes one short BTC/USD forecast for 21:00 WIB (14:00 UTC) on
 
 import os
 
-TEXT = (
-    "BTC $54,250 at 21:00 WIB, Dec 5. The Dec 3 flush to $50,730 wiped out "
-    "leverage and left RSI at 19, deeply oversold; buyers defend $52,000. "
-    "Expect a relief bounce toward $54,759 resistance, not a reclaim of "
-    "$59,000. Wrong if $50,700 breaks — then $48,000 opens fast."
+CALL = "$54,250"
+WHEN = "21:00 WIB, Dec 5"
+CASE = (
+    "The Dec 3 flush to $50,730 flushed leverage and left RSI at 19, "
+    "deeply oversold; buyers defend $52,000. Expect a relief bounce "
+    "toward $54,759 resistance, not a reclaim of $59,000."
 )
+INVALIDATION = "Wrong if $50,700 breaks — then $48,000 opens fast."
+
+TEXT = f"BTC {CALL} at {WHEN}. {CASE} {INVALIDATION}"
 
 # The gate allows 1 to 280 characters; fail loudly instead of writing
 # an entry the scorer would refuse.
